@@ -1,0 +1,178 @@
+/*
+ * PlayTube Project Original (2026)
+ * arslandaim-hub (GitHub.com/arslandaim-hub)
+ * Licenced Under GPL-3.0+
+*/
+package com.arslandaim.playtube.di
+
+import android.content.Context
+import androidx.room.Room
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+import com.arslandaim.playtube.data.local.CyberInterestDao
+import com.arslandaim.playtube.data.local.DownloadDao
+import com.arslandaim.playtube.data.local.FavoriteDao
+import com.arslandaim.playtube.data.local.HistoryDao
+import com.arslandaim.playtube.data.local.PlayTubeDatabase
+import com.arslandaim.playtube.data.local.PlaylistFavoriteDao
+import com.arslandaim.playtube.data.local.SearchHistoryDao
+import com.arslandaim.playtube.data.local.ShortsHistoryDao
+import com.arslandaim.playtube.data.local.ShortsInterestDao
+import com.arslandaim.playtube.data.local.SubscriptionDao
+import com.arslandaim.playtube.data.local.UserInterestDao
+import com.arslandaim.playtube.data.local.BlacklistDao
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+object DatabaseModule {
+
+    @Provides
+    @Singleton
+    fun provideDatabase(@ApplicationContext context: Context): PlayTubeDatabase {
+        fun createAllTablesIfNotExists(db: SupportSQLiteDatabase) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS `downloads` (`videoId` TEXT NOT NULL, `title` TEXT NOT NULL, `thumbnailUrl` TEXT NOT NULL, `uploaderName` TEXT NOT NULL, `filePath` TEXT NOT NULL, `totalSize` INTEGER NOT NULL, `downloadedSize` INTEGER NOT NULL, `status` TEXT NOT NULL, `quality` TEXT, `format` TEXT, `videoUrl` TEXT, `audioUrl` TEXT, `playlistId` TEXT, `playlistTitle` TEXT, `subtitlePath` TEXT, `subtitleLanguage` TEXT, PRIMARY KEY(`videoId`))")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `history` (`videoId` TEXT NOT NULL, `title` TEXT NOT NULL, `thumbnailUrl` TEXT NOT NULL, `uploaderName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `progressMs` INTEGER NOT NULL, `durationMs` INTEGER NOT NULL, PRIMARY KEY(`videoId`))")
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_history_timestamp` ON `history` (`timestamp`)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `favorites` (`videoId` TEXT NOT NULL, `title` TEXT NOT NULL, `thumbnailUrl` TEXT NOT NULL, `uploaderName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, PRIMARY KEY(`videoId`))")
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_favorites_timestamp` ON `favorites` (`timestamp`)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `subscriptions` (`channelId` TEXT NOT NULL, `name` TEXT NOT NULL, `thumbnailUrl` TEXT, `subscriberCount` INTEGER, PRIMARY KEY(`channelId`))")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `search_history` (`query` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, PRIMARY KEY(`query`))")
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_search_history_timestamp` ON `search_history` (`timestamp`)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `playlist_favorites` (`playlistId` TEXT NOT NULL, `title` TEXT NOT NULL, `thumbnailUrl` TEXT NOT NULL, `uploaderName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, PRIMARY KEY(`playlistId`))")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `user_interests` (`keyword` TEXT NOT NULL, `weight` REAL NOT NULL, `lastUpdated` INTEGER NOT NULL, PRIMARY KEY(`keyword`))")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `blacklist` (`id` TEXT NOT NULL, `type` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `local_playlists` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `description` TEXT, `thumbnailUrl` TEXT, `createdAt` INTEGER NOT NULL)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `local_playlist_videos` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `playlistId` INTEGER NOT NULL, `videoId` TEXT NOT NULL, `title` TEXT NOT NULL, `thumbnailUrl` TEXT NOT NULL, `uploaderName` TEXT NOT NULL, `duration` INTEGER NOT NULL, `addedAt` INTEGER NOT NULL, FOREIGN KEY(`playlistId`) REFERENCES `local_playlists`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )")
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_local_playlist_videos_playlistId` ON `local_playlist_videos` (`playlistId`)")
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_local_playlist_videos_playlistId_videoId` ON `local_playlist_videos` (`playlistId`, `videoId`)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `feed_cache` (`feedKey` TEXT NOT NULL, `videos` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, PRIMARY KEY(`feedKey`))")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `download_missions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `videoId` TEXT NOT NULL, `title` TEXT NOT NULL, `quality` TEXT NOT NULL, `totalBytes` INTEGER NOT NULL, `downloadedBytes` INTEGER NOT NULL, `status` TEXT NOT NULL, `outputFilePath` TEXT, `creationTime` INTEGER NOT NULL, `videoUrl` TEXT, `audioUrl` TEXT, `format` TEXT, `subtitleUrl` TEXT, `subtitlePath` TEXT, `subtitleLanguage` TEXT)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `download_chunks` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `missionId` INTEGER NOT NULL, `chunkIndex` INTEGER NOT NULL, `startByte` INTEGER NOT NULL, `endByte` INTEGER NOT NULL, `bytesDownloaded` INTEGER NOT NULL, `isCompleted` INTEGER NOT NULL, `type` TEXT NOT NULL, FOREIGN KEY(`missionId`) REFERENCES `download_missions`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )")
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_download_chunks_missionId` ON `download_chunks` (`missionId`)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `shorts_history` (`videoId` TEXT NOT NULL, `title` TEXT NOT NULL, `thumbnailUrl` TEXT NOT NULL, `uploaderName` TEXT NOT NULL, `uploaderUrl` TEXT, `timestamp` INTEGER NOT NULL, `durationMs` INTEGER NOT NULL, `watchTimeMs` INTEGER NOT NULL, `completed` INTEGER NOT NULL, PRIMARY KEY(`videoId`))")
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_shorts_history_timestamp` ON `shorts_history` (`timestamp`)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `shorts_interests` (`keyword` TEXT NOT NULL, `weight` REAL NOT NULL, `lastUpdated` INTEGER NOT NULL, PRIMARY KEY(`keyword`))")
+            db.execSQL("CREATE TABLE IF NOT EXISTS `cyber_interests` (`subtopic` TEXT NOT NULL, `weight` REAL NOT NULL, `lastUpdated` INTEGER NOT NULL, PRIMARY KEY(`subtopic`))")
+        }
+
+        val migration15To16 = object : Migration(15, 16) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                try {
+                    db.execSQL("ALTER TABLE `downloads` ADD COLUMN `subtitlePath` TEXT")
+                    db.execSQL("ALTER TABLE `downloads` ADD COLUMN `subtitleLanguage` TEXT")
+                    db.execSQL("ALTER TABLE `download_missions` ADD COLUMN `subtitleUrl` TEXT")
+                    db.execSQL("ALTER TABLE `download_missions` ADD COLUMN `subtitlePath` TEXT")
+                    db.execSQL("ALTER TABLE `download_missions` ADD COLUMN `subtitleLanguage` TEXT")
+                } catch (_: Exception) { }
+            }
+        }
+
+        val migration16To17 = object : Migration(16, 17) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `shorts_history` (`videoId` TEXT NOT NULL, `title` TEXT NOT NULL, `thumbnailUrl` TEXT NOT NULL, `uploaderName` TEXT NOT NULL, `uploaderUrl` TEXT, `timestamp` INTEGER NOT NULL, `durationMs` INTEGER NOT NULL, `watchTimeMs` INTEGER NOT NULL, `completed` INTEGER NOT NULL, PRIMARY KEY(`videoId`))")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_shorts_history_timestamp` ON `shorts_history` (`timestamp`)")
+                db.execSQL("CREATE TABLE IF NOT EXISTS `shorts_interests` (`keyword` TEXT NOT NULL, `weight` REAL NOT NULL, `lastUpdated` INTEGER NOT NULL, PRIMARY KEY(`keyword`))")
+            }
+        }
+
+        val migration17To18 = object : Migration(17, 18) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `cyber_interests` (`subtopic` TEXT NOT NULL, `weight` REAL NOT NULL, `lastUpdated` INTEGER NOT NULL, PRIMARY KEY(`subtopic`))")
+            }
+        }
+
+        val legacyMigrations = (1..14).map { startVersion ->
+            object : Migration(startVersion, 18) {
+                override fun migrate(db: SupportSQLiteDatabase) {
+                    createAllTablesIfNotExists(db)
+                }
+            } as Migration
+        }
+        val allMigrations = (legacyMigrations + migration15To16 + migration16To17 + migration17To18).toTypedArray()
+
+        return Room.databaseBuilder(
+            context,
+            PlayTubeDatabase::class.java,
+            "playtube_db"
+        )
+        .addMigrations(*allMigrations)
+        .fallbackToDestructiveMigrationOnDowngrade(false)
+        .build()
+    }
+
+    @Provides
+    fun provideDownloadDao(database: PlayTubeDatabase): DownloadDao {
+        return database.downloadDao()
+    }
+
+    @Provides
+    fun provideHistoryDao(database: PlayTubeDatabase): HistoryDao {
+        return database.historyDao()
+    }
+
+    @Provides
+    fun provideFavoriteDao(database: PlayTubeDatabase): FavoriteDao {
+        return database.favoriteDao()
+    }
+
+    @Provides
+    fun providePlaylistFavoriteDao(database: PlayTubeDatabase): PlaylistFavoriteDao {
+        return database.playlistFavoriteDao()
+    }
+
+    @Provides
+    fun provideSubscriptionDao(database: PlayTubeDatabase): SubscriptionDao {
+        return database.subscriptionDao()
+    }
+
+    @Provides
+    fun provideSearchHistoryDao(database: PlayTubeDatabase): SearchHistoryDao {
+        return database.searchHistoryDao()
+    }
+
+    @Provides
+    fun provideUserInterestDao(database: PlayTubeDatabase): UserInterestDao {
+        return database.userInterestDao()
+    }
+
+    @Provides
+    fun provideBlacklistDao(database: PlayTubeDatabase): BlacklistDao {
+        return database.blacklistDao()
+    }
+
+    @Provides
+    fun provideLocalPlaylistDao(database: PlayTubeDatabase): com.arslandaim.playtube.data.local.LocalPlaylistDao {
+        return database.localPlaylistDao()
+    }
+
+    @Provides
+    fun provideFeedCacheDao(database: PlayTubeDatabase): com.arslandaim.playtube.data.local.FeedCacheDao {
+        return database.feedCacheDao()
+    }
+
+    @Provides
+    fun provideMissionDao(database: PlayTubeDatabase): com.arslandaim.playtube.data.local.MissionDao {
+        return database.missionDao()
+    }
+
+    @Provides
+    fun provideShortsHistoryDao(database: PlayTubeDatabase): ShortsHistoryDao {
+        return database.shortsHistoryDao()
+    }
+
+    @Provides
+    fun provideShortsInterestDao(database: PlayTubeDatabase): ShortsInterestDao {
+        return database.shortsInterestDao()
+    }
+
+    @Provides
+    fun provideCyberInterestDao(database: PlayTubeDatabase): CyberInterestDao {
+        return database.cyberInterestDao()
+    }
+}

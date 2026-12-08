@@ -1,0 +1,304 @@
+<resources>
+    <string name="app_name">PlayTube</string>
+
+    <!-- General -->
+    <string name="retry">Spróbuj ponownie</string>
+    <string name="back">Wróć</string>
+    <string name="cancel">Anuluj</string>
+    <string name="delete">Usuń</string>
+    <string name="search">Szukaj</string>
+    <string name="no_internet">Brak połączenia z internetem</string>
+    <string name="error_prefix">Błąd: %s</string>
+    <string name="clear">Wyczyść</string>
+    <string name="close">Zamknij</string>
+
+    <!-- Home -->
+    <string name="tab_for_you">Dla Ciebie</string>
+    <string name="tab_subscriptions">Subskrybcje</string>
+    <string name="personalized_title">Spersonalizowane dla Ciebie</string>
+    <string name="personalized_desc">Wzorowane na historii Twojego wyszukiwania</string>
+    <string name="no_subscriptions_videos">Nie ma filmów z Twoich subskrybcji na razie.</string>
+    <string name="no_videos_found">Nie znaleziono żadnych filmów.</string>
+    <string name="continue_playing">Kontynuuj odtwarzanie</string>
+
+    <!-- Player -->
+    <string name="quality">Jakość</string>
+    <string name="playback_speed">Prędkość odtwarzania</string>
+    <string name="description">Opis</string>
+    <string name="more">Więcej</string>
+    <string name="related_videos">Powiązane filmy</string>
+    <string name="download">Pobierz</string>
+    <string name="downloaded">Pobrane</string>
+    <string name="like">Polub</string>
+    <string name="liked">Polubione</string>
+    <string name="save">Zapisz</string>
+    <string name="saved">Zapisane</string>
+    <string name="share">Udostępnij</string>
+    <string name="info">Informacje</string>
+    <string name="subscribe">Subskrybuj</string>
+    <string name="subscribed">Subskrybujesz</string>
+    <string name="auto">Automatyczny</string>
+    <string name="normal_speed">Normalny</string>
+    <string name="no_description">Opis niedostępny</string>
+    <string name="loading">Wczytywanie...</string>
+    <string name="toggle_subtitles">Przełącz napisy</string>
+    <string name="settings">Ustawienia</string>
+    <string name="waiting_for_connection">Oczekiwanie na połączenie...</string>
+
+    <!-- Library -->
+    <string name="library">Biblioteka</string>
+    <string name="history">Historia</string>
+    <string name="subscriptions">Subskrybcje</string>
+    <string name="downloads">Pobrane</string>
+    <string name="favorites">Polubione filmy</string>
+    <string name="see_all">Zobacz wszystkie</string>
+    <string name="no_history">Nie ma jeszcze historii oglądania</string>
+    <string name="no_history_desc">Filmy które oglądasz będą się tu pojawiać.</string>
+    <string name="no_downloads">Nie ma jeszcze pobrań</string>
+    <string name="no_downloads_desc">Pobierz filmy aby oglądać je kiedykolwiek.</string>
+    <string name="no_favorites">Nie ma jeszcze polubionych filmów</string>
+    <string name="no_favorites_desc">Filmy, które polubisz, pojawią się tutaj.</string>
+    <string name="no_subscriptions">Nie ma jeszcze subskrybcji</string>
+    <string name="no_subscriptions_desc">Subskrybuj swoje ulubione kanały aby zobaczyć je tutaj.</string>
+    <string name="no_playlists">Nie ma jeszcze ulubionych playlist</string>
+    <string name="no_playlists_desc">Twoje zapisane playlisty będą się pokazywać tutaj.</string>
+    <string name="discover_videos">Odnajduj filmy</string>
+    <string name="remove_from_favorites">Usuń z polubionych filmów</string>
+    <string name="add_to_favorites">Dodaj do polubionych filmów</string>
+    <string name="delete_download_title">Usunąć z pobranych?</string>
+    <string name="delete_download_desc">Czy jesteś pewny/a że chcesz usunąć ten pobrany film?</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Przeszukaj PlayTube</string>
+    <string name="discover_new">Odkryj coś nowego</string>
+    <string name="recent_searches">Ostatnie wyszukiwania</string>
+    <string name="clear_all">Wyczyść wszystko</string>
+    <string name="sort_relevance">Wszystko</string>
+    <string name="sort_newest">Najnowsze</string>
+    <string name="sort_most_viewed">Najbardziej oglądane</string>
+    <string name="sort_top_rated">Najwyżej oceniane</string>
+
+    <!-- Channel & Playlist -->
+    <string name="videos">Filmy</string>
+    <string name="playlists">Playlisty</string>
+    <string name="subscribers_hidden">Subskrybenci ukryci</string>
+    <string name="subscribers_count">%s subskrybentów</string>
+    <string name="playlist">Playlista</string>
+    <string name="by_author">Od %s</string>
+    <string name="download_all">Pobierz wszystkie</string>
+    <string name="video_count">%s filmów</string>
+    <string name="background_play">Odtwarzanie w tle</string>
+    <string name="background_play_desc">Utrzymuj odtwarzanie dźwięku, gdy aplikacja jest zminimalizowana</string>
+
+    <!-- Final Audit Additions -->
+    <string name="back_online">Internet znów działa</string>
+    <string name="offline_dialog_text">Jesteś aktualnie offline. Sprawdź pobrane filmy.</string>
+    <string name="go_to_downloads">Idź do pobranych</string>
+    <string name="incognito_label">Incognito</string>
+    <string name="smart_cleanup_title">Inteligentne porządki</string>
+    <string name="smart_cleanup_desc">To usunie wszystkie pobrane filmy które już obejrzałeś/aś (>90%).</string>
+    <string name="clean_now">Wyczyść teraz</string>
+    <string name="clear_history_title">Wyczyścić historię przeglądania?</string>
+    <string name="clear_history_desc">Jesteś pewny/a że chcesz wyczyścić historię przeglądania? Ta czynność nie może zostać cofnięta.</string>
+    <string name="pause_watch_history">Wstrzymaj historię odtwarzania</string>
+    <string name="not_interested">Nie interesujące</string>
+    <string name="up_next">Następne</string>
+    <string name="play_now">Odtwarzaj teraz</string>
+    <string name="search_offline">Szukaj offline...</string>
+    <string name="duration">Czas trwania</string>
+    <string name="apply">Zgłoś się</string>
+    <string name="close_app_on_finish">Zamknij aplikację na końcu</string>
+    <string name="close_app_desc">Oszczędzaj baterię zamykając PlayTube</string>
+    <string name="timer_minutes_placeholder">%d minut</string>
+    <string name="subtitles">Napisy</string>
+    <string name="off">Wyłączone</string>
+    <string name="history_cleared">Historia wyczyszczona</string>
+    <string name="ends_at">Kończy się o %s</string>
+    <string name="video_quality">Jakość filmu</string>
+    <string name="video">Wideo</string>
+    <string name="audio">Audio</string>
+    <string name="high_quality">Wysoka jakość</string>
+    <string name="download_quality">Pobierz jakość</string>
+    <string name="playlist_download_quality">Jakość playlisty pobierania</string>
+    <string name="auto_generated">Automatycznie wygenerowane</string>
+    <string name="app_language">Język aplikacji</string>
+    <string name="language_auto_generated">%1$s (%2$s)</string>
+
+    <!-- Sleep Timer -->
+    <string name="sleep_timer">Odmierzacz czasu snu</string>
+    <string name="timer_off">Wyłączony</string>
+    <string name="timer_15">15 minut</string>
+    <string name="timer_30">30 minut</string>
+    <string name="timer_45">45 minut</string>
+    <string name="timer_60">60 minut</string>
+    <string name="timer_end_of_video">Koniec filmu</string>
+    <string name="timer_minutes_remaining">Zostało %d minut</string>
+    <string name="timer_end_of_video_active">Zatrzymuje się przy końcu filmu</string>
+
+    <!-- Settings -->
+    <string name="about_developer">O deweloperze</string>
+    <string name="developed_by">Stworzone przez Arsalan Daim &amp; Contributors</string>
+    <string name="ok">OK</string>
+    <string name="confirm">Potwierdź</string>
+    <string name="clear_all_downloads_title">Wyczyścić wszystkie pobrania?</string>
+    <string name="clear_all_downloads_desc">Czy na pewno chcesz usunąć wszystkie pobrane filmy? Tej czynności nie można cofnąć.</string>
+    <string name="clear_learned_data_title">Wyczyścić wyuczone dane?</string>
+    <string name="clear_learned_data_desc">To usunie wszystkie wyuczone zainteresowania użytkownika i zresetuje silnik rekomendacji. Tej czynności nie można cofnąć.</string>
+    <string name="settings_group_update">Aktualizacja aplikacji</string>
+    <string name="settings_auto_update">Automatycznie sprawdzaj wydania na GitHubie</string>
+    <string name="settings_auto_update_desc">Powiadamiaj, gdy nowa wersja jest dostępna na GitHubie</string>
+    <string name="update_available">Dostępna nowa aktualizacja: %s</string>
+    <string name="download_from_github">Pobierz z GitHuba</string>
+    <string name="settings_group_history_privacy">Historia i prywatność</string>
+    <string name="settings_view_history">Zobacz historię</string>
+    <string name="settings_view_history_desc">Zarządzaj obejrzanymi filmami</string>
+    <string name="settings_pause_search_history">Wstrzymaj historię wyszukiwania</string>
+    <string name="settings_pause_search_history_desc">Sugestie również zostaną wstrzymane</string>
+    <string name="settings_pip">Obraz w obrazie (PiP)</string>
+    <string name="settings_pip_desc">Oglądaj dalej w małym oknie</string>
+    <string name="settings_data_backup">Dane i kopia zapasowa</string>
+    <string name="settings_data_backup_desc">Importuj dane z Google Takeout i natywne kopie</string>
+    <string name="settings_pause_recommendations">Wstrzymaj rekomendacje</string>
+    <string name="settings_pause_recommendations_desc">Tymczasowo przestań uczyć się Twoich zainteresowań</string>
+    <string name="settings_clear_learned_data">Wyczyść wyuczone dane</string>
+    <string name="settings_clear_learned_data_desc_item">Zresetuj profil silnika rekomendacji</string>
+    <string name="recommendation_algorithm">Silnik PlayTube</string>
+    <string name="recommendation_algorithm_desc">Statystyki, główny kanał i sterowanie silnikiem</string>
+    <string name="playtube_engine">Silnik PlayTube</string>
+    <string name="playtube_engine_desc">Statystyki, główny kanał i sterowanie silnikiem</string>
+    <string name="tracked_topics">Śledzone tematy</string>
+    <string name="top_interest">Główny kanał</string>
+    <string name="top_channel">Główny kanał</string>
+    <string name="algorithm_status">Stan algorytmu</string>
+    <string name="status_active">Aktywny</string>
+    <string name="status_paused">Wstrzymany</string>
+    <string name="no_interests_learned">Brak wyuczonych danych profilu rekomendacji.</string>
+    <string name="learned_topic_profile">Profil wyuczonych tematów</string>
+    <string name="learned_topic_profile_desc">Kluczowe tematy i wagi używane do oceny rekomendacji</string>
+    <string name="settings_group_appearance_playback">Wygląd i odtwarzanie</string>
+    <string name="appearance_customization">Wygląd i personalizacja</string>
+    <string name="appearance_customization_desc">Akcent motywu, Material You, gesty i blokowanie treści AI</string>
+    <string name="theme_mode">Tryb motywu</string>
+    <string name="theme_mode_system">Zgodnie z systemem</string>
+    <string name="theme_mode_system_desc">Zgodnie z ustawieniami urządzenia</string>
+    <string name="theme_mode_light">Jasny</string>
+    <string name="theme_mode_light_desc">Jasny i przejrzysty wygląd</string>
+    <string name="theme_mode_dark">Ciemny</string>
+    <string name="theme_mode_dark_desc">Głęboka ciemność zoptymalizowana dla OLED</string>
+    <string name="settings_player_gestures">Gesty odtwarzacza</string>
+    <string name="settings_player_gestures_desc">Włącz gesty przesunięcia dla głośności i jasności</string>
+    <string name="settings_material_you">Material You</string>
+    <string name="settings_material_you_desc">Dostosowuje kolory do motywu urządzenia</string>
+    <string name="theme_accent_color">Kolor akcentu motywu</string>
+    <string name="theme_accent_color_desc">Wybierz własny schemat kolorów akcentu</string>
+    <string name="system_default">Domyślny systemowy</string>
+    <string name="settings_subtitle_styles">Style napisów</string>
+    <string name="settings_subtitle_styles_desc">Dostosuj rozmiar czcionki i tła</string>
+    <string name="subtitle_font_size">Rozmiar czcionki: %dsp</string>
+    <string name="subtitle_background_opacity">Przezroczystość tła: %d%%</string>
+    <string name="subtitle_preview">Podgląd napisów</string>
+    <string name="settings_group_content">Zawartość</string>
+    <string name="settings_clear_downloads">Wyczyść wszystkie pobrania</string>
+    <string name="settings_clear_downloads_desc">Usuń wszystkie filmy offline</string>
+    <string name="settings_group_about">O aplikacji</string>
+    <string name="settings_about_developer">O deweloperze</string>
+    <string name="settings_about_developer_desc">Informacje o twórcy</string>
+    <string name="settings_view_source">Zobacz kod źródłowy</string>
+    <string name="settings_view_source_desc">Sprawdź projekt na GitHubie</string>
+    <string name="settings_app_version">Wersja aplikacji</string>
+
+    <!-- Import Errors -->
+    <string name="error_history_not_found">Nie znaleziono pliku historii w ZIP lub wyborze</string>
+    <string name="error_subscriptions_not_found">Nie znaleziono pliku subskrypcji w ZIP lub wyborze</string>
+    <string name="error_malformed_history">Nieprawidłowy format pliku historii</string>
+    <string name="error_malformed_csv">Nieprawidłowy format pliku subskrypcji</string>
+    <string name="importing_items">Zaimportowano %d elementów...</string>
+
+    <!-- Player Action & Repeat Modes -->
+    <string name="repeat_off">Powtarzanie wyłączone</string>
+    <string name="repeat_one">Powtórz 1</string>
+    <string name="repeat_play_next">Autoodtwarzanie</string>
+    <string name="repeat_mode">Tryb powtarzania</string>
+    <string name="downloaded_videos">Pobrane filmy</string>
+    <string name="offline_downloads">Pobrania offline</string>
+    <string name="added_to_favorites">Dodano do polubionych filmów</string>
+    <string name="removed_from_favorites">Usunięto z polubionych filmów</string>
+    <string name="downloading_started">Pobieranie rozpoczęte</string>
+    <string name="connection_lost_waiting">Połączenie utracone. Czekam na wznowienie...</string>
+    <string name="no_previous_video">Brak poprzedniego filmu w sesji</string>
+    <string name="skipped_segment">Pominięto %s</string>
+    <string name="audio_track">Ścieżka dźwiękowa</string>
+    <string name="select_audio_track">Wybierz ścieżkę dźwiękową</string>
+
+    <!-- Data & Backup -->
+    <string name="data_and_backup">Dane i kopia zapasowa</string>
+    <string name="youtube_takeout_import">Import z YouTube Takeout</string>
+    <string name="import_watch_history">Importuj historię oglądania</string>
+    <string name="import_watch_history_desc">Wybierz plik watch-history.json lub ZIP z Takeout</string>
+    <string name="import_subscriptions">Importuj subskrypcje</string>
+    <string name="import_subscriptions_desc">Wybierz plik subscriptions.csv lub ZIP z Takeout</string>
+    <string name="playtube_native_backup">Natywna kopia zapasowa PlayTube</string>
+    <string name="create_backup">Utwórz kopię zapasową</string>
+    <string name="create_backup_desc">Zapisz wszystkie dane PlayTube do pliku</string>
+    <string name="restore_backup">Przywróć kopię zapasową</string>
+    <string name="restore_backup_desc">Przywróć dane z wcześniejszej kopii zapasowej</string>
+    <string name="import_background_hint">Możesz bezpiecznie opuścić tę stronę. Import będzie kontynuowany w tle.</string>
+    <string name="import_complete">Import zakończony!</string>
+    <string name="dismiss">Odrzuć</string>
+    <string name="import_failed">Import nie powiódł się</string>
+    <string name="processing">Przetwarzanie...</string>
+
+    <!-- Subscriptions Screen -->
+    <string name="unsubscribe_confirm_title">Anulować subskrypcję?</string>
+    <string name="unsubscribe_confirm_message">Czy na pewno chcesz anulować subskrypcję %s?</string>
+    <string name="unsubscribe">Anuluj subskrypcję</string>
+    <string name="search_subscriptions">Szukaj subskrypcji</string>
+    <string name="no_matching_channels">Brak pasujących kanałów</string>
+    <string name="try_different_search">Spróbuj innego hasła</string>
+
+    <!-- Appearance & Customization -->
+    <string name="live_theme_preview">Podgląd motywu na żywo</string>
+    <string name="content_controls">Kontrola treści</string>
+    <string name="block_ai_content">Blokuj treści AI</string>
+    <string name="block_ai_content_desc">Ukryj kanały i filmy AI na stronie głównej</string>
+    <string name="theme_mode_oled">Czerń OLED</string>
+    <string name="sample_action">Przykładowa akcja</string>
+    <string name="selected_chip">Wybrany element</string>
+
+    <!-- Dialogs -->
+    <string name="create_new_playlist">Utwórz nową playlistę</string>
+    <string name="playlist_name">Nazwa playlisty</string>
+    <string name="create">Utwórz</string>
+
+    <!-- Shorts -->
+    <string name="shorts">Shorts</string>
+    <string name="dislike">Nie podoba się</string>
+    <string name="comments">Komentarze</string>
+    <string name="open_in_full_player">Otwórz w odtwarzaczu</string>
+    <string name="speed_2x">Prędkość 2x</string>
+    <string name="no_shorts_found">Nie znaleziono Shorts.</string>
+    <string name="short_load_error">Nie udało się odtworzyć tego Shorta</string>
+    <string name="next_short">Następny</string>
+    <string name="loading_shorts">Ładowanie Shorts...</string>
+    <string name="refresh_shorts">Odśwież Shorts</string>
+    <string name="settings_pause_shorts_history">Wstrzymaj historię Shorts</string>
+    <string name="settings_pause_shorts_history_desc">Przestań zapisywać obejrzane Shorts w historii Shorts</string>
+    <string name="settings_resume_shorts_history_desc">Historia Shorts jest wstrzymana — wyłącz, aby wznowić</string>
+
+    <!-- Distraction-Free / Visual Metrics -->
+    <string name="distraction_free">Tryb bez rozpraszaczy</string>
+    <string name="hide_view_counts">Ukryj liczbę wyświetleń</string>
+    <string name="hide_view_counts_desc">Ukryj wyświetlenia na stronie głównej, w wyszukiwarce i odtwarzaczu</string>
+    <string name="hide_subscriber_counts">Ukryj liczbę subskrybentów</string>
+    <string name="hide_subscriber_counts_desc">Ukryj liczbę subskrybentów kanałów</string>
+    <string name="hide_like_counts">Ukryj liczbę polubień</string>
+    <string name="hide_like_counts_desc">Ukryj liczbę polubień pod filmami i komentarzami</string>
+    <string name="hide_comments">Ukryj komentarze</string>
+    <string name="hide_comments_desc">Ukryj sekcję komentarzy w odtwarzaczu i Shorts</string>
+
+    <!-- Search Type Filters -->
+    <string name="filter_type_all">Wszystkie</string>
+    <string name="filter_type_videos">Filmy</string>
+    <string name="filter_type_channels">Kanały</string>
+    <string name="filter_type_playlists">Playlisty i albumy</string>
+</resources>
