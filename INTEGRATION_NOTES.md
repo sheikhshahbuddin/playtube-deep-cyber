@@ -70,6 +70,11 @@ Output: `app/build/outputs/apk/debug/app-debug.apk`
   `CyberInterestRepository`.
 - `ui/screens/player/PlayerViewModel.kt` — injected `UpdateCyberInterestsUseCase`,
   called it in `saveWatchProgress()` right next to the existing interest-learning call.
+- `ui/screens/home/HomeViewModel.kt` — the previously flagged gap is now fixed for the
+  default Home feed: `fetchTrending()` no longer fetches or merges generic YouTube
+  Trending, and "load more" on the "All" tab asks `GetRecommendationsUseCase` for a
+  fresh cyber batch instead of paginating generic Trending. Explicit category chips
+  (Trending, Music, Gaming, etc.) keep their original behaviour.
 
 The 4 bugs from the original `DeepCyberRecommender.kt` artifact (wrong package, never
 wired in, thin lexicon, in-memory-only learning) are all fixed above.
@@ -113,18 +118,11 @@ Every call to `GetRecommendationsUseCase`:
    write-up / research / documentary / conference talk / walkthrough) but phrasing in
    Urdu, Korean, Japanese, Chinese, Russian, Ukrainian, Turkish, Indonesian, and
    Nigerian Pidgin in particular should be treated as a first draft.
-4. **`HomeViewModel.fetchTrending` (the only caller of this use case) still
-   separately fetches generic YouTube Trending and appends it after recommendations**
-   whenever recommendations are non-empty, and `loadNextTrendingPage`'s "load more" on
-   the "All" tab still paginates through generic Trending pages, not more cyber
-   content. Since this use case will now almost always return a non-empty list, your
-   Home feed will lead with cyber content but can still show non-cyber Trending videos
-   further down, and "load more" won't stay cyber-only. **This wasn't in the two files
-   the master prompt named as the deliverable** (`DeepCyberRecommender.kt` and
-   `GetRecommendationsUseCase.kt`), so I deliberately left `HomeViewModel.kt` alone
-   rather than silently changing a third file. If you want the whole Home tab
-   (including "load more") to be cyber-only end to end, say so — it's a small,
-   contained follow-up in that one file.
+4. **Fixed in this fork:** `HomeViewModel.fetchTrending` no longer fetches or merges
+   generic YouTube Trending for the default "All" feed, and `loadNextTrendingPage`'s
+   "load more" on the "All" tab now asks `GetRecommendationsUseCase` for a fresh cyber
+   batch instead of paginating generic Trending. Explicit category chips (Trending,
+   Music, Gaming, etc.) are unchanged and can still show non-cyber content by design.
 5. Subscriptions and related-video-graph candidates aren't pre-classified as "cyber
    channel" — they go through the exact same hard gate as search results, so a
    non-cyber subscription simply contributes nothing rather than being special-cased
