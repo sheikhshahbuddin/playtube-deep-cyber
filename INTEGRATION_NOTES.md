@@ -2,31 +2,37 @@
 
 ## Build status (read this first)
 
-`./gradlew assembleDebug` was **not run** in this session. The sandbox that produced
-this zip has network access to GitHub only — `services.gradle.org`, `dl.google.com`,
-`maven.google.com` and `repo.maven.apache.org` are all blocked, so Gradle itself can't
-even download, let alone resolve dependencies or run KSP/Hilt annotation processing.
+**Built successfully on GitHub Actions.** A clean Ubuntu runner with JDK 21 and the
+Android SDK ran `./gradlew assembleDebug --stacktrace` and produced the debug APK:
 
-What **was** done instead, to still catch real mistakes before handing this to you:
+- Repo: <https://github.com/sheikhshahbuddin/playtube-deep-cyber>
+- Successful run: <https://github.com/sheikhshahbuddin/playtube-deep-cyber/actions/runs/48071862938>
+- Workflow: `.github/workflows/build.yml` — JDK 21 Temurin, `assembleDebug --stacktrace`,
+  uploads the `app-debug` artifact.
+- Artifact: `app-debug` (36.8 MB APK). SHA-256:
+  `a0bdc7c07fbb9f44884aa2f8335c0dd0acba360dce53c889fbd67348b4928cac`
+- APK verification: archive integrity check passed, and the DEX contains
+  `DeepCyberScorer`, `CyberSubTopic`, `CyberQueryBuilder`, and the Room
+  `cyber_interests` table — so this is the Deep Cyber build, not the stock app.
+
+The first CI run failed because `android-actions/setup-android@v3` still tried to
+install the legacy `tools` SDK package, which Google has removed (`Failed to find
+package 'tools'`). Setting `packages: 'platform-tools'` fixed it; no source changes
+were needed for the build itself.
+
+Before CI existed, the engine was also checked locally:
 - Every new/changed `.kt` file was compiled standalone with `kotlinc 2.1.21` against
-  hand-written stub classes that match the real project's signatures exactly
-  (`VideoItem`, `SearchRepository`, `VideoRepository`, `LibraryRepository`,
-  `PreferencesManager`, plus minimal Room/Hilt/Dagger annotation stubs). All of it
-  compiled with **zero errors** on the final pass.
+  hand-written stub classes matching the real project's signatures. All of it
+  compiled with **zero errors**.
 - The scoring engine and query builder were smoke-tested with 5 sample videos
   (a Ghidra/malware deep-dive, a "hack WhatsApp in 2 minutes" clickbait video, a DEF
-  CON talk, a "Top 10 programming languages" video, and a CVE write-up). Result:
-  clickbait and the non-cyber "Top 10" video were correctly rejected, the three
-  genuine cyber videos were ranked sensibly, a Red-Team-weighted profile correctly
-  boosted the DEF CON/AD video to the top, and the query builder produced real
-  multi-language output (confirmed Portuguese/Arabic/Ukrainian/French modifiers
-  attached to the right terms).
+  CON talk, a "Top 10 programming languages" video, and a CVE write-up). Clickbait and
+  the non-cyber "Top 10" video were correctly rejected, the three genuine cyber videos
+  ranked sensibly, a Red-Team-weighted profile boosted the DEF CON/AD video to the top,
+  and the query builder produced real multi-language output.
 
-**This is not the same as a real Gradle build.** Hilt's dependency graph, Room's
-schema generation/migration validator, and KSP were never actually exercised — a real
-`./gradlew assembleDebug` could still surface something this check couldn't catch
-(e.g. a Hilt graph issue, a Room schema-validation error). If it does: paste the exact
-error back and it'll get fixed from there.
+**Runtime behaviour on a physical device has not been tested** — the build is verified,
+but feed quality depends on live YouTube results and your watch history.
 
 To build: enable `services.gradle.org`, `dl.google.com`, `maven.google.com`,
 `repo.maven.apache.org`, `plugins.gradle.org` in network settings (or just run this on
