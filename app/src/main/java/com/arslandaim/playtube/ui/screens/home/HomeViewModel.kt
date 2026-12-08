@@ -326,27 +326,15 @@ class HomeViewModel @Inject constructor(
 
     private suspend fun fetchTrending(isRefresh: Boolean) {
         try {
-            // First, try to get personalized recommendations
+            // Deep Cyber Mode: the default Home feed is cyber-only. Do NOT fetch or
+            // merge generic YouTube Trending here — if the recommender has nothing,
+            // show nothing rather than non-cyber filler.
             val recommendations = getRecommendationsUseCase(forceRefresh = isRefresh).getOrDefault(emptyList())
-            
-            // Second, fetch actual trending from YouTube with pagination support
-            val trendingResult = getTrendingVideosUseCase().getOrNull()
-            val trendingVideos = trendingResult?.items ?: emptyList()
-            
-            // Strict deduplication: Remove trending videos that are already in recommendations
-            // This ensures the "Personalized" notification feels truly unique.
-            val filteredTrending = trendingVideos.filter { tv -> recommendations.none { it.id == tv.id } }
-
-            val combinedVideos = if (recommendations.isNotEmpty()) {
-                (recommendations + filteredTrending).distinctBy { it.id }
-            } else {
-                trendingVideos
-            }
 
             val blacklistedIds = libraryRepository.getBlacklistStatic().map { it.id }.toSet()
             val isBlockAiEnabled = preferencesManager.isBlockAiContentEnabled.first()
 
-            val cleanVideos = combinedVideos.filter { video ->
+            val cleanVideos = recommendations.filter { video ->
                 val isBlacklisted = video.id in blacklistedIds || 
                                     video.uploaderName in blacklistedIds || 
                                     (video.uploaderUrl != null && video.uploaderUrl in blacklistedIds)
@@ -358,8 +346,8 @@ class HomeViewModel @Inject constructor(
             _internalState.update { 
                 it.copy(
                     trendingVideos = cleanVideos,
-                    nextTrendingPage = trendingResult?.nextPage,
-                    isPersonalized = isRefresh && recommendations.isNotEmpty()
+                    nextTrendingPage = null,
+                    isPersonalized = cleanVideos.isNotEmpty()
                 )
             }
 
@@ -379,14 +367,29 @@ class HomeViewModel @Inject constructor(
         val category = _internalState.value.selectedCategory
         val isAll = category.equals("All", ignoreCase = true)
         val isTrending = category.equals("Trending", ignoreCase = true)
-        val isAllOrTrending = isAll || isTrending
         val page = _internalState.value.nextTrendingPage
         if (_internalState.value.isLoadingMore) return
 
         viewModelScope.launch {
             _internalState.update { it.copy(isLoadingMore = true) }
             try {
-                if (isAllOrTrending) {
+                if (isAll) {
+                    // Deep Cyber Mode: "load more" on the default Home tab must stay
+                    // cyber-only. Ask the recommender for a fresh batch instead of
+                    // paginating generic YouTube Trending.
+                    val result = getRecommendationsUseCase(forceRefresh = true)
+                    val newVideos = result.getOrDefault(emptyList())
+                    _internalState.update { state ->
+                        state.copy(
+                            trendingVideos = (state.trendingVideos + newVideos).distinctBy { it.id },
+                            nextTrendingPage = null,
+                            isLoadingMore = false
+                        )
+                    }
+                    playbackPrefetcher.prefetchViewport(newVideos.map { it.id })
+                    libraryRepository.updateCachedFeed(getCategoryCacheKey("All"), _internalState.value.trendingVideos)
+                } else if (isTrending) {
+                    // The explicit "Trending" category chip keeps normal YouTube pagination.
                     if (page != null) {
                         getTrendingVideosUseCase.fetchNextPage(page)
                             .onSuccess { result ->
@@ -414,18 +417,6 @@ class HomeViewModel @Inject constructor(
                             .onFailure {
                                 _internalState.update { it.copy(isLoadingMore = false) }
                             }
-                    } else if (isAll) {
-                        // Fallback to recommendations only on "All" tab if no trending page is available
-                        val result = getRecommendationsUseCase()
-                        val newVideos = result.getOrDefault(emptyList())
-                        
-                        _internalState.update { state ->
-                            state.copy(
-                                trendingVideos = (state.trendingVideos + newVideos).distinctBy { it.id },
-                                isLoadingMore = false
-                            )
-                        }
-                        playbackPrefetcher.prefetchViewport(newVideos.map { it.id })
                     } else {
                         _internalState.update { it.copy(isLoadingMore = false) }
                     }
